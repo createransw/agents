@@ -1,0 +1,253 @@
+<mxfile host="Electron">
+  <diagram name="Страница-1" id="bD-QF546w45UNqdpYpiy">
+    <mxGraphModel dx="2241" dy="843" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Усилители звука и их схемотехника" vertex="1">
+          <mxGeometry height="30" width="330" x="460" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Усилитель" vertex="1">
+          <mxGeometry height="60" width="120" x="-355" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Компонент" vertex="1">
+          <mxGeometry height="60" width="120" x="190" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Класс" vertex="1">
+          <mxGeometry height="60" width="120" x="470" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Источник сигнала" vertex="1">
+          <mxGeometry height="60" width="120" x="740" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-6" edge="1" parent="1" source="dcNMCjLm1v2aOkXCnGzX-1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.583;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" target="dcNMCjLm1v2aOkXCnGzX-2" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="510" y="190" as="sourcePoint" />
+            <mxPoint x="560" y="140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-7" edge="1" parent="1" source="dcNMCjLm1v2aOkXCnGzX-1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.542;exitY=1.048;exitDx=0;exitDy=0;exitPerimeter=0;" target="dcNMCjLm1v2aOkXCnGzX-3" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="500" y="50" as="sourcePoint" />
+            <mxPoint x="560" y="140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-8" edge="1" parent="1" source="dcNMCjLm1v2aOkXCnGzX-1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.619;exitY=1.074;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="dcNMCjLm1v2aOkXCnGzX-4" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="510" y="190" as="sourcePoint" />
+            <mxPoint x="560" y="140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-10" edge="1" parent="1" source="dcNMCjLm1v2aOkXCnGzX-1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.673;exitY=1.029;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitPerimeter=0;" target="dcNMCjLm1v2aOkXCnGzX-5" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="510" y="190" as="sourcePoint" />
+            <mxPoint x="560" y="140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Интерфейс" vertex="1">
+          <mxGeometry height="60" width="120" x="930" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Производитель" vertex="1">
+          <mxGeometry height="60" width="120" x="1150" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-13" edge="1" parent="1" source="dcNMCjLm1v2aOkXCnGzX-1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.791;exitY=0.941;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.333;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" target="dcNMCjLm1v2aOkXCnGzX-11" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="620" y="190" as="sourcePoint" />
+            <mxPoint x="670" y="140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-14" edge="1" parent="1" source="dcNMCjLm1v2aOkXCnGzX-1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="dcNMCjLm1v2aOkXCnGzX-12" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="620" y="190" as="sourcePoint" />
+            <mxPoint x="670" y="140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-15" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Предусилители" vertex="1">
+          <mxGeometry height="30" width="90" x="-480" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-16" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Усилители мощности" vertex="1">
+          <mxGeometry height="30" width="170" x="-380" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-17" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Интегральные" vertex="1">
+          <mxGeometry height="30" width="90" x="-200" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-18" edge="1" parent="1" source="dcNMCjLm1v2aOkXCnGzX-2" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="dcNMCjLm1v2aOkXCnGzX-15" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="-20" y="190" as="sourcePoint" />
+            <mxPoint x="30" y="140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-19" edge="1" parent="1" source="dcNMCjLm1v2aOkXCnGzX-2" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="dcNMCjLm1v2aOkXCnGzX-16" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="-20" y="190" as="sourcePoint" />
+            <mxPoint x="30" y="140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-20" edge="1" parent="1" source="dcNMCjLm1v2aOkXCnGzX-2" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="dcNMCjLm1v2aOkXCnGzX-17" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="-20" y="190" as="sourcePoint" />
+            <mxPoint x="30" y="140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-21" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Лампы" vertex="1">
+          <mxGeometry height="30" width="60" x="80" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-22" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Полупроводники" vertex="1">
+          <mxGeometry height="30" width="100" x="190" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-23" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Пассивные" vertex="1">
+          <mxGeometry height="30" width="70" x="320" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-24" edge="1" parent="1" source="dcNMCjLm1v2aOkXCnGzX-3" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="dcNMCjLm1v2aOkXCnGzX-21" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="130" y="190" as="sourcePoint" />
+            <mxPoint x="180" y="140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-25" edge="1" parent="1" source="dcNMCjLm1v2aOkXCnGzX-3" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="dcNMCjLm1v2aOkXCnGzX-22" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="130" y="190" as="sourcePoint" />
+            <mxPoint x="180" y="140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-26" edge="1" parent="1" source="dcNMCjLm1v2aOkXCnGzX-3" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="dcNMCjLm1v2aOkXCnGzX-23" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="130" y="190" as="sourcePoint" />
+            <mxPoint x="180" y="140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-27" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="- Режим работы выходного элемента&lt;br&gt;&lt;div style=&quot;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;- Теоритический КПД&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;- Ток покоя&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="240" x="460" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-28" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="- Потребляемая мощность&lt;div&gt;- Выходная мощность&lt;br&gt;&lt;div&gt;- Коэффициент усиления&lt;br&gt;- КПД&lt;/div&gt;&lt;div&gt;- Коэффициент нелинейных искажений&lt;br&gt;- Входной импеданс&lt;br&gt;- Серия производства&lt;br&gt;- Выпускается в 2026?&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="240" x="-370" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-29" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="- Номинал (свой для каждого подкласса" vertex="1">
+          <mxGeometry height="30" width="260" x="100" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-30" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Транзисторы" vertex="1">
+          <mxGeometry height="30" width="80" x="140" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-31" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Операционные усилители" vertex="1">
+          <mxGeometry height="30" width="60" x="240" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-32" edge="1" parent="1" source="dcNMCjLm1v2aOkXCnGzX-22" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.109;exitY=1.063;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.394;entryY=0.016;entryDx=0;entryDy=0;entryPerimeter=0;" target="dcNMCjLm1v2aOkXCnGzX-30" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="140" y="270" as="sourcePoint" />
+            <mxPoint x="190" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-33" edge="1" parent="1" source="dcNMCjLm1v2aOkXCnGzX-22" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.75;entryY=0;entryDx=0;entryDy=0;exitX=0.626;exitY=1.068;exitDx=0;exitDy=0;exitPerimeter=0;" target="dcNMCjLm1v2aOkXCnGzX-31" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="140" y="270" as="sourcePoint" />
+            <mxPoint x="190" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-34" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="- Уровень сигнала&lt;br&gt;- Выходной импеданс" vertex="1">
+          <mxGeometry height="30" width="140" x="740" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-35" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Аналоговый" vertex="1">
+          <mxGeometry height="30" width="70" x="910" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-36" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Цифровой" vertex="1">
+          <mxGeometry height="30" width="70" x="1000" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-37" edge="1" parent="1" source="dcNMCjLm1v2aOkXCnGzX-11" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" target="dcNMCjLm1v2aOkXCnGzX-35" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="950" y="230" as="sourcePoint" />
+            <mxPoint x="1000" y="180" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-38" edge="1" parent="1" source="dcNMCjLm1v2aOkXCnGzX-11" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="dcNMCjLm1v2aOkXCnGzX-36" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="950" y="230" as="sourcePoint" />
+            <mxPoint x="1000" y="180" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-42" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Усилитель" vertex="1">
+          <mxGeometry height="60" width="120" x="735" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-43" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Компонент" vertex="1">
+          <mxGeometry height="60" width="120" x="220" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-44" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Класс" vertex="1">
+          <mxGeometry height="60" width="120" x="475" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-45" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Источник сигнала" vertex="1">
+          <mxGeometry height="60" width="120" x="718" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-46" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Интерфейс" vertex="1">
+          <mxGeometry height="60" width="120" x="955" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-47" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Производитель" vertex="1">
+          <mxGeometry height="60" width="120" x="1180" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-48" edge="1" parent="1" source="dcNMCjLm1v2aOkXCnGzX-42" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="dcNMCjLm1v2aOkXCnGzX-43" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="495" y="540" as="sourcePoint" />
+            <mxPoint x="545" y="490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-49" connectable="0" parent="dcNMCjLm1v2aOkXCnGzX-48" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="содержет" vertex="1">
+          <mxGeometry relative="1" x="0.2424" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-50" edge="1" parent="1" source="dcNMCjLm1v2aOkXCnGzX-42" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="dcNMCjLm1v2aOkXCnGzX-44" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="495" y="540" as="sourcePoint" />
+            <mxPoint x="545" y="490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-51" connectable="0" parent="dcNMCjLm1v2aOkXCnGzX-50" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="относится" vertex="1">
+          <mxGeometry relative="1" x="0.3261" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-53" edge="1" parent="1" source="dcNMCjLm1v2aOkXCnGzX-42" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" target="dcNMCjLm1v2aOkXCnGzX-46" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="835" y="540" as="sourcePoint" />
+            <mxPoint x="885" y="490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-54" connectable="0" parent="dcNMCjLm1v2aOkXCnGzX-53" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Имеет" vertex="1">
+          <mxGeometry relative="1" x="0.1398" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-55" edge="1" parent="1" source="dcNMCjLm1v2aOkXCnGzX-46" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="dcNMCjLm1v2aOkXCnGzX-45" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="835" y="540" as="sourcePoint" />
+            <mxPoint x="885" y="490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-56" connectable="0" parent="dcNMCjLm1v2aOkXCnGzX-55" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Имеет" vertex="1">
+          <mxGeometry relative="1" x="0.5043" y="2" as="geometry">
+            <mxPoint x="12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-57" edge="1" parent="1" source="dcNMCjLm1v2aOkXCnGzX-47" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=0.994;entryY=0.879;entryDx=0;entryDy=0;entryPerimeter=0;" target="dcNMCjLm1v2aOkXCnGzX-42" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="835" y="540" as="sourcePoint" />
+            <mxPoint x="885" y="490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-58" connectable="0" parent="dcNMCjLm1v2aOkXCnGzX-57" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Производит" vertex="1">
+          <mxGeometry relative="1" x="-0.2571" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-59" edge="1" parent="1" source="dcNMCjLm1v2aOkXCnGzX-44" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="dcNMCjLm1v2aOkXCnGzX-43" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="650" y="460" as="sourcePoint" />
+            <mxPoint x="700" y="410" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dcNMCjLm1v2aOkXCnGzX-60" connectable="0" parent="dcNMCjLm1v2aOkXCnGzX-59" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Требует" vertex="1">
+          <mxGeometry relative="1" x="0.265" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
