@@ -3,10 +3,9 @@
          xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
          xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
          xmlns:owl="http://www.w3.org/2002/07/owl#"
-         xml:base="https://example.org/audio"
-         xmlns="https://example.org/audio#">
+         >
 
-<owl:Ontology rdf:about="https://example.org/audio">
+<owl:Ontology rdf:about="">
   <rdfs:label xml:lang="ru">Усилители звука и их схемотехника</rdfs:label>
   <rdfs:comment xml:lang="ru">Большая часть данных взята из источников, но некоторые недостающие выдуманы</rdfs:comment>
 </owl:Ontology>
