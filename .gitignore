@@ -2,3 +2,4 @@
 *~
 /anthology/inferred.owl
 .venv
+__pycache__
