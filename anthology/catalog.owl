@@ -1,0 +1,968 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="https://example.org/audio"
+         xmlns="https://example.org/audio#">
+
+<owl:Ontology rdf:about="https://example.org/audio">
+  <rdfs:label xml:lang="ru">Усилители звука и их схемотехника</rdfs:label>
+  <rdfs:comment xml:lang="ru">Большая часть данных взята из источников, но некоторые недостающие выдуманы</rdfs:comment>
+</owl:Ontology>
+
+<owl:ObjectProperty rdf:about="#hasComponent">
+  <rdfs:domain rdf:resource="#Amplifier"/>
+  <rdfs:range rdf:resource="#Component"/>
+  <rdfs:label xml:lang="ru">содержит</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasAmplificationClass">
+  <rdfs:domain rdf:resource="#Amplifier"/>
+  <rdfs:range rdf:resource="#AmplificationClass"/>
+  <rdfs:label xml:lang="ru">относится к классу</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#requiresComponent">
+  <rdfs:domain rdf:resource="#AmplificationClass"/>
+  <rdfs:range rdf:resource="#Component"/>
+  <rdfs:label xml:lang="ru">требует</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasInputInterface">
+  <rdfs:domain rdf:resource="#Amplifier"/>
+  <rdfs:range rdf:resource="#Interface"/>
+  <rdfs:label xml:lang="ru">имеет интерфейс</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasSource">
+  <rdfs:domain rdf:resource="#Interface"/>
+  <rdfs:range rdf:resource="#SignalSource"/>
+  <rdfs:label xml:lang="ru">имеет источник сигнала</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#produces">
+  <rdfs:domain rdf:resource="#Manufacturer"/>
+  <rdfs:range rdf:resource="#Amplifier"/>
+  <rdfs:label xml:lang="ru">производит</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#compatibleWith">
+  <rdfs:domain rdf:resource="#Amplifier"/>
+  <rdfs:range rdf:resource="#SignalSource"/>
+  <owl:propertyChainAxiom rdf:parseType="Collection">
+    <rdf:Description rdf:about="#hasInputInterface"/>
+    <rdf:Description rdf:about="#hasSource"/>
+  </owl:propertyChainAxiom>
+  <rdfs:label xml:lang="ru">совместим с источником по интерфейсу</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#powerConsumption">
+  <rdfs:domain rdf:resource="#Amplifier"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:label xml:lang="ru">Потребляемая мощность, Вт</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#outputPower">
+  <rdfs:domain rdf:resource="#Amplifier"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:label xml:lang="ru">Выходная мощность на канал при 8 Ом, Вт</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#gain">
+  <rdfs:domain rdf:resource="#Amplifier"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:label xml:lang="ru">Коэффициент усиления, дБ</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#efficiency">
+  <rdfs:domain rdf:resource="#Amplifier"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:label xml:lang="ru">КПД, %</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#thd">
+  <rdfs:domain rdf:resource="#Amplifier"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:label xml:lang="ru">Коэффициент нелинейных искажений, %</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#inputImpedance">
+  <rdfs:domain rdf:resource="#Amplifier"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:label xml:lang="ru">Входной импеданс, Ом</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#productionQuantity">
+  <rdfs:domain rdf:resource="#Amplifier"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:label xml:lang="ru">Серия производства, шт.</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#producedIn2026">
+  <rdfs:domain rdf:resource="#Amplifier"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+  <rdfs:label xml:lang="ru">Выпускается в 2026 году</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#nominal">
+  <rdfs:domain rdf:resource="#Component"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label xml:lang="ru">Номинал или обозначение</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#operatingMode">
+  <rdfs:domain rdf:resource="#AmplificationClass"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label xml:lang="ru">Режим работы выходного элемента</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#maxEfficiency">
+  <rdfs:domain rdf:resource="#AmplificationClass"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:label xml:lang="ru">Теоретический КПД, %</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#quiescentCurrent">
+  <rdfs:domain rdf:resource="#AmplificationClass"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:label xml:lang="ru">Ток покоя, А</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#outputVoltage">
+  <rdfs:domain rdf:resource="#SignalSource"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:label xml:lang="ru">Уровень сигнала, В RMS</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#outputImpedance">
+  <rdfs:domain rdf:resource="#SignalSource"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:label xml:lang="ru">Выходной импеданс, Ом</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Amplifier">
+  <rdfs:label xml:lang="ru">Усилитель</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Preamplifier">
+  <rdfs:subClassOf rdf:resource="#Amplifier"/>
+  <rdfs:label xml:lang="ru">Предварительный усилитель</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#PowerAmplifier">
+  <rdfs:subClassOf rdf:resource="#Amplifier"/>
+  <rdfs:label xml:lang="ru">Усилитель мощности</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#IntegratedAmplifier">
+  <rdfs:subClassOf rdf:resource="#Amplifier"/>
+  <rdfs:label xml:lang="ru">Интегральный усилитель</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Component">
+  <rdfs:label xml:lang="ru">Компонент</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#VacuumTube">
+  <rdfs:subClassOf rdf:resource="#Component"/>
+  <rdfs:label xml:lang="ru">Электронная лампа</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Semiconductor">
+  <rdfs:subClassOf rdf:resource="#Component"/>
+  <rdfs:label xml:lang="ru">Полупроводниковый компонент</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#PassiveComponent">
+  <rdfs:subClassOf rdf:resource="#Component"/>
+  <rdfs:label xml:lang="ru">Пассивный компонент</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Transistor">
+  <rdfs:subClassOf rdf:resource="#Semiconductor"/>
+  <rdfs:label xml:lang="ru">Транзистор</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#OperationalAmplifier">
+  <rdfs:subClassOf rdf:resource="#Semiconductor"/>
+  <rdfs:label xml:lang="ru">Операционный усилитель</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#AmplificationClass">
+  <rdfs:label xml:lang="ru">Класс усиления</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#SignalSource">
+  <rdfs:label xml:lang="ru">Источник сигнала</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Interface">
+  <rdfs:label xml:lang="ru">Интерфейс</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#AnalogInterface">
+  <rdfs:subClassOf rdf:resource="#Interface"/>
+  <rdfs:label xml:lang="ru">Аналоговый интерфейс</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#DigitalInterface">
+  <rdfs:subClassOf rdf:resource="#Interface"/>
+  <rdfs:label xml:lang="ru">Цифровой интерфейс</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Manufacturer">
+  <rdfs:label xml:lang="ru">Производитель</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#TubeAmplifier">
+  <rdfs:subClassOf rdf:resource="#Amplifier"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Amplifier"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasComponent"/>
+          <owl:someValuesFrom rdf:resource="#VacuumTube"/>
+        </owl:Restriction>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasComponent"/>
+          <owl:allValuesFrom>
+            <owl:Class>
+              <owl:unionOf rdf:parseType="Collection">
+                <rdf:Description rdf:about="#VacuumTube"/>
+                <rdf:Description rdf:about="#PassiveComponent"/>
+              </owl:unionOf>
+            </owl:Class>
+          </owl:allValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="ru">Ламповый усилитель</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#TransistorAmplifier">
+  <rdfs:subClassOf rdf:resource="#Amplifier"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Amplifier"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasComponent"/>
+          <owl:someValuesFrom rdf:resource="#Transistor"/>
+        </owl:Restriction>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasComponent"/>
+          <owl:allValuesFrom>
+            <owl:Class>
+              <owl:unionOf rdf:parseType="Collection">
+                <rdf:Description rdf:about="#Transistor"/>
+                <rdf:Description rdf:about="#PassiveComponent"/>
+              </owl:unionOf>
+            </owl:Class>
+          </owl:allValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="ru">Транзисторный усилитель</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#HybridAmplifier">
+  <rdfs:subClassOf rdf:resource="#Amplifier"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Amplifier"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasComponent"/>
+          <owl:someValuesFrom rdf:resource="#VacuumTube"/>
+        </owl:Restriction>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasComponent"/>
+          <owl:someValuesFrom rdf:resource="#Transistor"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="ru">Гибридный усилитель</rdfs:label>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#A">
+  <rdf:type rdf:resource="#AmplificationClass"/>
+  <rdfs:label xml:lang="ru">Класс A</rdfs:label>
+  <operatingMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Проводимость в течение всего периода (360°).</operatingMode>
+  <maxEfficiency rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</maxEfficiency>
+  <quiescentCurrent rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.85</quiescentCurrent>
+  <rdfs:comment xml:lang="ru">Ток покоя условный. КПД — верхняя граница для идеализированной схемы.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#B">
+  <rdf:type rdf:resource="#AmplificationClass"/>
+  <rdfs:label xml:lang="ru">Класс B</rdfs:label>
+  <operatingMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Каждое плечо проводит половину периода (180°).</operatingMode>
+  <maxEfficiency rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">78.54</maxEfficiency>
+  <quiescentCurrent rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</quiescentCurrent>
+  <rdfs:comment xml:lang="ru">Ток покоя условный. КПД — верхняя граница для идеализированной схемы.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AB">
+  <rdf:type rdf:resource="#AmplificationClass"/>
+  <rdfs:label xml:lang="ru">Класс AB</rdfs:label>
+  <operatingMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Угол проводимости каждого плеча больше 180° и меньше 360°.</operatingMode>
+  <maxEfficiency rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">78.54</maxEfficiency>
+  <quiescentCurrent rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.04</quiescentCurrent>
+  <rdfs:comment xml:lang="ru">Ток покоя условный. КПД — верхняя граница для идеализированной схемы.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D">
+  <rdf:type rdf:resource="#AmplificationClass"/>
+  <requiresComponent rdf:resource="#Switch"/>
+  <rdfs:label xml:lang="ru">Класс D</rdfs:label>
+  <operatingMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ключевой режим, сигнал кодируется импульсами.</operatingMode>
+  <maxEfficiency rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">100.0</maxEfficiency>
+  <quiescentCurrent rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</quiescentCurrent>
+  <rdfs:comment xml:lang="ru">Ток покоя условный. КПД — верхняя граница для идеализированной схемы.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Switch">
+  <rdf:type rdf:resource="#Transistor"/>
+  <rdfs:label xml:lang="ru">Ключевой транзистор</rdfs:label>
+  <nominal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MOSFET</nominal>
+  <rdfs:comment xml:lang="ru">Пример реализации класса D в учебной модели.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#A9510">
+  <rdf:type rdf:resource="#IntegratedAmplifier"/>
+  <hasComponent rdf:resource="#Part2SA1943"/>
+  <hasComponent rdf:resource="#Part2SC5200"/>
+  <hasAmplificationClass rdf:resource="#AB"/>
+  <hasInputInterface rdf:resource="#RCA"/>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasComponent"/>
+      <owl:allValuesFrom>
+        <owl:Class>
+          <owl:oneOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#Part2SA1943"/>
+            <rdf:Description rdf:about="#Part2SC5200"/>
+          </owl:oneOf>
+        </owl:Class>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdf:type>
+  <rdfs:label xml:lang="ru">Onkyo A-9510</rdfs:label>
+  <powerConsumption rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">245.0</powerConsumption>
+  <outputPower rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">60.0</outputPower>
+  <gain rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">40.79</gain>
+  <efficiency rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">48.98</efficiency>
+  <thd rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.05</thd>
+  <inputImpedance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">47000.0</inputImpedance>
+  <productionQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">27500</productionQuantity>
+  <producedIn2026 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</producedIn2026>
+  <rdfs:comment xml:lang="ru">Условно: потребляемая мощность; коэффициент усиления; кпд; коэффициент нелинейных искажений; входной импеданс; серия производства; ток покоя; выпуск в 2026 году; интерфейс; состав.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Part2SA1943">
+  <rdf:type rdf:resource="#Transistor"/>
+  <rdfs:label xml:lang="ru">2SA1943</rdfs:label>
+  <nominal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2SA1943</nominal>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Part2SC5200">
+  <rdf:type rdf:resource="#Transistor"/>
+  <rdfs:label xml:lang="ru">2SC5200</rdfs:label>
+  <nominal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2SC5200</nominal>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RCA">
+  <rdf:type rdf:resource="#AnalogInterface"/>
+  <hasSource rdf:resource="#Deck202MKVII"/>
+  <hasSource rdf:resource="#FonoMini"/>
+  <hasSource rdf:resource="#K11"/>
+  <hasSource rdf:resource="#MR73"/>
+  <hasSource rdf:resource="#Planar1Plus"/>
+  <hasSource rdf:resource="#SSR250N"/>
+  <rdfs:label xml:lang="ru">Небалансный линейный RCA</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Acro6L6">
+  <rdf:type rdf:resource="#PowerAmplifier"/>
+  <hasComponent rdf:resource="#Part6L6"/>
+  <hasComponent rdf:resource="#Part6SL7"/>
+  <hasAmplificationClass rdf:resource="#AB"/>
+  <hasInputInterface rdf:resource="#RCA"/>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasComponent"/>
+      <owl:allValuesFrom>
+        <owl:Class>
+          <owl:oneOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#Part6L6"/>
+            <rdf:Description rdf:about="#Part6SL7"/>
+          </owl:oneOf>
+        </owl:Class>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdf:type>
+  <rdfs:label xml:lang="ru">Схема Acrosound на 6L6</rdfs:label>
+  <powerConsumption rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">95.0</powerConsumption>
+  <outputPower rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">20.0</outputPower>
+  <gain rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">22.04</gain>
+  <efficiency rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">21.05</efficiency>
+  <thd rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.48</thd>
+  <inputImpedance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">100000.0</inputImpedance>
+  <productionQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1150</productionQuantity>
+  <producedIn2026 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</producedIn2026>
+  <rdfs:comment xml:lang="ru">Условно: потребляемая мощность; выходная мощность на канал при 8 ом; коэффициент усиления; кпд; коэффициент нелинейных искажений; входной импеданс; серия производства; ток покоя; выпуск в 2026 году; интерфейс; класс.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Part6L6">
+  <rdf:type rdf:resource="#VacuumTube"/>
+  <rdfs:label xml:lang="ru">6L6</rdfs:label>
+  <nominal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6L6</nominal>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Part6SL7">
+  <rdf:type rdf:resource="#VacuumTube"/>
+  <rdfs:label xml:lang="ru">6SL7</rdfs:label>
+  <nominal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6SL7</nominal>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AcroTriode">
+  <rdf:type rdf:resource="#PowerAmplifier"/>
+  <hasComponent rdf:resource="#Part6B4"/>
+  <hasComponent rdf:resource="#Part6SL7"/>
+  <hasComponent rdf:resource="#Part6SN7"/>
+  <hasAmplificationClass rdf:resource="#A"/>
+  <hasInputInterface rdf:resource="#RCA"/>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasComponent"/>
+      <owl:allValuesFrom>
+        <owl:Class>
+          <owl:oneOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#Part6B4"/>
+            <rdf:Description rdf:about="#Part6SL7"/>
+            <rdf:Description rdf:about="#Part6SN7"/>
+          </owl:oneOf>
+        </owl:Class>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdf:type>
+  <rdfs:label xml:lang="ru">Схема Acrosound на 6B4</rdfs:label>
+  <powerConsumption rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">85.0</powerConsumption>
+  <outputPower rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.0</outputPower>
+  <gain rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">20.97</gain>
+  <efficiency rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.76</efficiency>
+  <thd rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.65</thd>
+  <inputImpedance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">100000.0</inputImpedance>
+  <productionQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">420</productionQuantity>
+  <producedIn2026 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</producedIn2026>
+  <rdfs:comment xml:lang="ru">Условно: потребляемая мощность; выходная мощность на канал при 8 ом; коэффициент усиления; кпд; коэффициент нелинейных искажений; входной импеданс; серия производства; ток покоя; выпуск в 2026 году; интерфейс; класс.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Part6B4">
+  <rdf:type rdf:resource="#VacuumTube"/>
+  <rdfs:label xml:lang="ru">6B4</rdfs:label>
+  <nominal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6B4</nominal>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Part6SN7">
+  <rdf:type rdf:resource="#VacuumTube"/>
+  <rdfs:label xml:lang="ru">6SN7</rdfs:label>
+  <nominal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6SN7</nominal>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#HF12">
+  <rdf:type rdf:resource="#IntegratedAmplifier"/>
+  <hasComponent rdf:resource="#ECC83"/>
+  <hasComponent rdf:resource="#PartEL84"/>
+  <hasAmplificationClass rdf:resource="#AB"/>
+  <hasInputInterface rdf:resource="#RCA"/>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasComponent"/>
+      <owl:allValuesFrom>
+        <owl:Class>
+          <owl:oneOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#ECC83"/>
+            <rdf:Description rdf:about="#PartEL84"/>
+          </owl:oneOf>
+        </owl:Class>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdf:type>
+  <rdfs:label xml:lang="ru">EICO HF-12</rdfs:label>
+  <powerConsumption rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">65.0</powerConsumption>
+  <outputPower rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.0</outputPower>
+  <gain rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">25.84</gain>
+  <efficiency rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">18.46</efficiency>
+  <thd rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.4</thd>
+  <inputImpedance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">220000.0</inputImpedance>
+  <productionQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12500</productionQuantity>
+  <producedIn2026 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</producedIn2026>
+  <rdfs:comment xml:lang="ru">Условно: потребляемая мощность; коэффициент усиления; кпд; коэффициент нелинейных искажений; входной импеданс; серия производства; ток покоя; выпуск в 2026 году; интерфейс; класс.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ECC83">
+  <rdf:type rdf:resource="#VacuumTube"/>
+  <rdfs:label xml:lang="ru">Двойной триод ECC83</rdfs:label>
+  <nominal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ECC83</nominal>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PartEL84">
+  <rdf:type rdf:resource="#VacuumTube"/>
+  <rdfs:label xml:lang="ru">EL84</rdfs:label>
+  <nominal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EL84</nominal>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#JLHDual">
+  <rdf:type rdf:resource="#PowerAmplifier"/>
+  <hasComponent rdf:resource="#Part1Т806А"/>
+  <hasComponent rdf:resource="#PartМП10Б"/>
+  <hasComponent rdf:resource="#PartП605"/>
+  <hasAmplificationClass rdf:resource="#A"/>
+  <hasInputInterface rdf:resource="#RCA"/>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasComponent"/>
+      <owl:allValuesFrom>
+        <owl:Class>
+          <owl:oneOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#Part1Т806А"/>
+            <rdf:Description rdf:about="#PartМП10Б"/>
+            <rdf:Description rdf:about="#PartП605"/>
+          </owl:oneOf>
+        </owl:Class>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdf:type>
+  <rdfs:label xml:lang="ru">JLH на германиевых транзисторах, двухполярное питание</rdfs:label>
+  <powerConsumption rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">30.0</powerConsumption>
+  <outputPower rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6.0</outputPower>
+  <gain rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">17.73</gain>
+  <efficiency rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">20.0</efficiency>
+  <thd rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.25</thd>
+  <inputImpedance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">33000.0</inputImpedance>
+  <productionQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">270</productionQuantity>
+  <producedIn2026 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</producedIn2026>
+  <rdfs:comment xml:lang="ru">Условно: потребляемая мощность; выходная мощность на канал при 8 ом; коэффициент усиления; кпд; коэффициент нелинейных искажений; входной импеданс; серия производства; ток покоя; выпуск в 2026 году; интерфейс; класс.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Part1Т806А">
+  <rdf:type rdf:resource="#Transistor"/>
+  <rdfs:label xml:lang="ru">1Т806А</rdfs:label>
+  <nominal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1Т806А</nominal>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PartМП10Б">
+  <rdf:type rdf:resource="#Transistor"/>
+  <rdfs:label xml:lang="ru">МП10Б</rdfs:label>
+  <nominal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">МП10Б</nominal>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PartП605">
+  <rdf:type rdf:resource="#Transistor"/>
+  <rdfs:label xml:lang="ru">П605</rdfs:label>
+  <nominal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">П605</nominal>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#JLHSingle">
+  <rdf:type rdf:resource="#PowerAmplifier"/>
+  <hasComponent rdf:resource="#Part1Т321В"/>
+  <hasComponent rdf:resource="#Part1Т806А"/>
+  <hasComponent rdf:resource="#PartМП10Б"/>
+  <hasAmplificationClass rdf:resource="#A"/>
+  <hasInputInterface rdf:resource="#MiniJack"/>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasComponent"/>
+      <owl:allValuesFrom>
+        <owl:Class>
+          <owl:oneOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#Part1Т321В"/>
+            <rdf:Description rdf:about="#Part1Т806А"/>
+            <rdf:Description rdf:about="#PartМП10Б"/>
+          </owl:oneOf>
+        </owl:Class>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdf:type>
+  <rdfs:label xml:lang="ru">JLH на германиевых транзисторах, однополярное питание</rdfs:label>
+  <powerConsumption rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">24.0</powerConsumption>
+  <outputPower rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.5</outputPower>
+  <gain rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">16.43</gain>
+  <efficiency rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">22.92</efficiency>
+  <thd rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.32</thd>
+  <inputImpedance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">30000.0</inputImpedance>
+  <productionQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">180</productionQuantity>
+  <producedIn2026 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</producedIn2026>
+  <rdfs:comment xml:lang="ru">Условно: потребляемая мощность; выходная мощность на канал при 8 ом; коэффициент усиления; кпд; коэффициент нелинейных искажений; серия производства; выпуск в 2026 году; интерфейс; класс.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Part1Т321В">
+  <rdf:type rdf:resource="#Transistor"/>
+  <rdfs:label xml:lang="ru">1Т321В</rdfs:label>
+  <nominal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1Т321В</nominal>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MiniJack">
+  <rdf:type rdf:resource="#AnalogInterface"/>
+  <hasSource rdf:resource="#DM13"/>
+  <hasSource rdf:resource="#DR05X"/>
+  <rdfs:label xml:lang="ru">Линейный стереовыход 3,5 мм</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MC30">
+  <rdf:type rdf:resource="#PowerAmplifier"/>
+  <hasComponent rdf:resource="#ECC83"/>
+  <hasComponent rdf:resource="#Part12AU7"/>
+  <hasComponent rdf:resource="#Part12BH7"/>
+  <hasComponent rdf:resource="#Part1614"/>
+  <hasAmplificationClass rdf:resource="#AB"/>
+  <hasInputInterface rdf:resource="#RCA"/>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasComponent"/>
+      <owl:allValuesFrom>
+        <owl:Class>
+          <owl:oneOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#ECC83"/>
+            <rdf:Description rdf:about="#Part12AU7"/>
+            <rdf:Description rdf:about="#Part12BH7"/>
+            <rdf:Description rdf:about="#Part1614"/>
+          </owl:oneOf>
+        </owl:Class>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdf:type>
+  <rdfs:label xml:lang="ru">McIntosh MC-30</rdfs:label>
+  <powerConsumption rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">135.0</powerConsumption>
+  <outputPower rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">30.0</outputPower>
+  <gain rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">29.82</gain>
+  <efficiency rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">22.22</efficiency>
+  <thd rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.21</thd>
+  <inputImpedance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500000.0</inputImpedance>
+  <productionQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8900</productionQuantity>
+  <producedIn2026 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</producedIn2026>
+  <rdfs:comment xml:lang="ru">7 Условно: коэффициент усиления; кпд; коэффициент нелинейных искажений; серия производства; ток покоя; выпуск в 2026 году; интерфейс; класс.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Part12AU7">
+  <rdf:type rdf:resource="#VacuumTube"/>
+  <rdfs:label xml:lang="ru">12AU7</rdfs:label>
+  <nominal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">12AU7</nominal>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Part12BH7">
+  <rdf:type rdf:resource="#VacuumTube"/>
+  <rdfs:label xml:lang="ru">12BH7</rdfs:label>
+  <nominal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">12BH7</nominal>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Part1614">
+  <rdf:type rdf:resource="#VacuumTube"/>
+  <rdfs:label xml:lang="ru">1614</rdfs:label>
+  <nominal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1614</nominal>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#OM25">
+  <rdf:type rdf:resource="#PowerAmplifier"/>
+  <hasComponent rdf:resource="#Part2SA1837"/>
+  <hasComponent rdf:resource="#Part2SA1943"/>
+  <hasComponent rdf:resource="#Part2SB649A"/>
+  <hasComponent rdf:resource="#Part2SC4793"/>
+  <hasComponent rdf:resource="#Part2SC5200"/>
+  <hasComponent rdf:resource="#Part2SD669A"/>
+  <hasComponent rdf:resource="#PartBC546B"/>
+  <hasComponent rdf:resource="#PartBC556B"/>
+  <hasAmplificationClass rdf:resource="#AB"/>
+  <hasInputInterface rdf:resource="#XLR"/>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasComponent"/>
+      <owl:allValuesFrom>
+        <owl:Class>
+          <owl:oneOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#Part2SA1837"/>
+            <rdf:Description rdf:about="#Part2SA1943"/>
+            <rdf:Description rdf:about="#Part2SB649A"/>
+            <rdf:Description rdf:about="#Part2SC4793"/>
+            <rdf:Description rdf:about="#Part2SC5200"/>
+            <rdf:Description rdf:about="#Part2SD669A"/>
+            <rdf:Description rdf:about="#PartBC546B"/>
+            <rdf:Description rdf:about="#PartBC556B"/>
+          </owl:oneOf>
+        </owl:Class>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdf:type>
+  <rdfs:label xml:lang="ru">Оплеуха Микрухам Mark 2.5 (2013)</rdfs:label>
+  <powerConsumption rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</powerConsumption>
+  <outputPower rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">62.0</outputPower>
+  <gain rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">25.37</gain>
+  <efficiency rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">56.36</efficiency>
+  <thd rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.004</thd>
+  <inputImpedance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">22000.0</inputImpedance>
+  <productionQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1350</productionQuantity>
+  <producedIn2026 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</producedIn2026>
+  <rdfs:comment xml:lang="ru">Условно: потребляемая мощность; выходная мощность на канал при 8 ом; коэффициент усиления; кпд; коэффициент нелинейных искажений; входной импеданс; серия производства; ток покоя; выпуск в 2026 году; интерфейс; класс.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Part2SA1837">
+  <rdf:type rdf:resource="#Transistor"/>
+  <rdfs:label xml:lang="ru">2SA1837</rdfs:label>
+  <nominal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2SA1837</nominal>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Part2SB649A">
+  <rdf:type rdf:resource="#Transistor"/>
+  <rdfs:label xml:lang="ru">2SB649A</rdfs:label>
+  <nominal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2SB649A</nominal>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Part2SC4793">
+  <rdf:type rdf:resource="#Transistor"/>
+  <rdfs:label xml:lang="ru">2SC4793</rdfs:label>
+  <nominal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2SC4793</nominal>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Part2SD669A">
+  <rdf:type rdf:resource="#Transistor"/>
+  <rdfs:label xml:lang="ru">2SD669A</rdfs:label>
+  <nominal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2SD669A</nominal>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PartBC546B">
+  <rdf:type rdf:resource="#Transistor"/>
+  <rdfs:label xml:lang="ru">BC546B</rdfs:label>
+  <nominal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BC546B</nominal>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PartBC556B">
+  <rdf:type rdf:resource="#Transistor"/>
+  <rdfs:label xml:lang="ru">BC556B</rdfs:label>
+  <nominal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BC556B</nominal>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#XLR">
+  <rdf:type rdf:resource="#AnalogInterface"/>
+  <hasSource rdf:resource="#BDMP4K"/>
+  <rdfs:label xml:lang="ru">Балансный линейный XLR</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ST70">
+  <rdf:type rdf:resource="#PowerAmplifier"/>
+  <hasComponent rdf:resource="#EL34"/>
+  <hasComponent rdf:resource="#Part7199"/>
+  <hasAmplificationClass rdf:resource="#AB"/>
+  <hasInputInterface rdf:resource="#RCA"/>
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasComponent"/>
+      <owl:allValuesFrom>
+        <owl:Class>
+          <owl:oneOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#EL34"/>
+            <rdf:Description rdf:about="#Part7199"/>
+          </owl:oneOf>
+        </owl:Class>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdf:type>
+  <rdfs:label xml:lang="ru">Dynaco Dynakit Stereo 70 (ST-70)</rdfs:label>
+  <powerConsumption rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">190.0</powerConsumption>
+  <outputPower rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">35.0</outputPower>
+  <gain rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">22.19</gain>
+  <efficiency rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">36.84</efficiency>
+  <thd rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.55</thd>
+  <inputImpedance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">470000.0</inputImpedance>
+  <productionQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">165000</productionQuantity>
+  <producedIn2026 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</producedIn2026>
+  <rdfs:comment xml:lang="ru">Условно: коэффициент усиления; кпд; коэффициент нелинейных искажений; входной импеданс; серия производства; ток покоя; выпуск в 2026 году; интерфейс; класс.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EL34">
+  <rdf:type rdf:resource="#VacuumTube"/>
+  <rdfs:label xml:lang="ru">Выходной пентод EL34</rdfs:label>
+  <nominal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EL34</nominal>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Part7199">
+  <rdf:type rdf:resource="#VacuumTube"/>
+  <rdfs:label xml:lang="ru">7199</rdfs:label>
+  <nominal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7199</nominal>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Onkyo">
+  <rdf:type rdf:resource="#Manufacturer"/>
+  <produces rdf:resource="#A9510"/>
+  <rdfs:label xml:lang="ru">Onkyo</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DemoValve">
+  <rdf:type rdf:resource="#Manufacturer"/>
+  <produces rdf:resource="#Acro6L6"/>
+  <produces rdf:resource="#AcroTriode"/>
+  <rdfs:label xml:lang="ru">Учебная мастерская «Триод»</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EICO">
+  <rdf:type rdf:resource="#Manufacturer"/>
+  <produces rdf:resource="#HF12"/>
+  <rdfs:label xml:lang="ru">EICO</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DemoGe">
+  <rdf:type rdf:resource="#Manufacturer"/>
+  <produces rdf:resource="#JLHDual"/>
+  <produces rdf:resource="#JLHSingle"/>
+  <rdfs:label xml:lang="ru">Учебная мастерская «Германий»</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#McIntosh">
+  <rdf:type rdf:resource="#Manufacturer"/>
+  <produces rdf:resource="#MC30"/>
+  <rdfs:label xml:lang="ru">McIntosh</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DemoLab">
+  <rdf:type rdf:resource="#Manufacturer"/>
+  <produces rdf:resource="#OM25"/>
+  <rdfs:label xml:lang="ru">Учебная мастерская «Импульс»</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dynaco">
+  <rdf:type rdf:resource="#Manufacturer"/>
+  <produces rdf:resource="#ST70"/>
+  <rdfs:label xml:lang="ru">Dynaco</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BalancedTRS">
+  <rdf:type rdf:resource="#AnalogInterface"/>
+  <hasSource rdf:resource="#US2x2HR"/>
+  <rdfs:label xml:lang="ru">Балансный линейный TRS 6,35 мм</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#US2x2HR">
+  <rdf:type rdf:resource="#SignalSource"/>
+  <rdfs:label xml:lang="ru">TASCAM US-2x2HR</rdfs:label>
+  <outputVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.228</outputVoltage>
+  <outputImpedance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">210.0</outputImpedance>
+  <rdfs:comment xml:lang="ru">Источник: https://tascam.com/us/product/us-2x2hr/spec</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DM13">
+  <rdf:type rdf:resource="#SignalSource"/>
+  <rdfs:label xml:lang="ru">FiiO DM13</rdfs:label>
+  <outputVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.5</outputVoltage>
+  <outputImpedance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">100.0</outputImpedance>
+  <rdfs:comment xml:lang="ru">Условно: выходной импеданс.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DR05X">
+  <rdf:type rdf:resource="#SignalSource"/>
+  <rdfs:label xml:lang="ru">TASCAM DR-05X</rdfs:label>
+  <outputVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.1995</outputVoltage>
+  <outputImpedance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.0</outputImpedance>
+  <rdfs:comment xml:lang="ru"></rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PhonoMM">
+  <rdf:type rdf:resource="#AnalogInterface"/>
+  <hasSource rdf:resource="#Red2M"/>
+  <rdfs:label xml:lang="ru">Сигнал MM-звукоснимателя</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Red2M">
+  <rdf:type rdf:resource="#SignalSource"/>
+  <rdfs:label xml:lang="ru">Ortofon 2M Red</rdfs:label>
+  <outputVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0055</outputVoltage>
+  <outputImpedance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4600.0</outputImpedance>
+  <rdfs:comment xml:lang="ru">Условно: выходной импеданс.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Deck202MKVII">
+  <rdf:type rdf:resource="#SignalSource"/>
+  <rdfs:label xml:lang="ru">TASCAM 202MKVII</rdfs:label>
+  <outputVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.46</outputVoltage>
+  <outputImpedance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1000.0</outputImpedance>
+  <rdfs:comment xml:lang="ru"></rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FonoMini">
+  <rdf:type rdf:resource="#SignalSource"/>
+  <rdfs:label xml:lang="ru">Rega Fono Mini A2D</rdfs:label>
+  <outputVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</outputVoltage>
+  <outputImpedance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">100.0</outputImpedance>
+  <rdfs:comment xml:lang="ru">Условно: интерфейс.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#K11">
+  <rdf:type rdf:resource="#SignalSource"/>
+  <rdfs:label xml:lang="ru">FiiO K11</rdfs:label>
+  <outputVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.95</outputVoltage>
+  <outputImpedance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">80.0</outputImpedance>
+  <rdfs:comment xml:lang="ru">Условно: выходной импеданс.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MR73">
+  <rdf:type rdf:resource="#SignalSource"/>
+  <rdfs:label xml:lang="ru">McIntosh MR 73</rdfs:label>
+  <outputVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.5</outputVoltage>
+  <outputImpedance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">600.0</outputImpedance>
+  <rdfs:comment xml:lang="ru">Условно: выходной импеданс; интерфейс.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Planar1Plus">
+  <rdf:type rdf:resource="#SignalSource"/>
+  <rdfs:label xml:lang="ru">Rega Planar 1 Plus</rdfs:label>
+  <outputVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.35</outputVoltage>
+  <outputImpedance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">150.0</outputImpedance>
+  <rdfs:comment xml:lang="ru">Условно: уровень сигнала; выходной импеданс; интерфейс.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SSR250N">
+  <rdf:type rdf:resource="#SignalSource"/>
+  <rdfs:label xml:lang="ru">TASCAM SS-R250N</rdfs:label>
+  <outputVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.316</outputVoltage>
+  <outputImpedance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">200.0</outputImpedance>
+  <rdfs:comment xml:lang="ru"></rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BDMP4K">
+  <rdf:type rdf:resource="#SignalSource"/>
+  <rdfs:label xml:lang="ru">TASCAM BD-MP4K</rdfs:label>
+  <outputVoltage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.23</outputVoltage>
+  <outputImpedance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">200.0</outputImpedance>
+  <rdfs:comment xml:lang="ru"></rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Optical">
+  <rdf:type rdf:resource="#DigitalInterface"/>
+  <rdfs:label xml:lang="ru">Оптический S/PDIF</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#RCA"/>
+    <rdf:Description rdf:about="#MiniJack"/>
+    <rdf:Description rdf:about="#XLR"/>
+    <rdf:Description rdf:about="#BalancedTRS"/>
+    <rdf:Description rdf:about="#PhonoMM"/>
+    <rdf:Description rdf:about="#Optical"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#VacuumTube"/>
+    <rdf:Description rdf:about="#Semiconductor"/>
+    <rdf:Description rdf:about="#PassiveComponent"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>
