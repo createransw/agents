@@ -1,0 +1,4 @@
+PREFIX a: <https://example.org/audio#>
+SELECT ?class (SUM(?units) AS ?total) WHERE {
+  ?amp a:hasAmplificationClass ?class ; a:productionQuantity ?units .
+} GROUP BY ?class ORDER BY DESC(?total) ?class LIMIT 1

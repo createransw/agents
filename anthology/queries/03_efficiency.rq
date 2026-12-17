@@ -1,0 +1,5 @@
+PREFIX a: <https://example.org/audio#>
+SELECT ?class ?mode ?limitPercent ?current WHERE {
+  a:A9510 a:hasAmplificationClass ?class .
+  ?class a:operatingMode ?mode ; a:maxEfficiency ?limitPercent ; a:quiescentCurrent ?current .
+}

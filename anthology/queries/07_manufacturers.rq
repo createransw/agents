@@ -1,0 +1,5 @@
+PREFIX a: <https://example.org/audio#>
+SELECT DISTINCT ?maker WHERE {
+  ?maker a:produces ?amp .
+  ?amp a:compatibleWith a:MR73 .
+} ORDER BY ?maker

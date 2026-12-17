@@ -1,0 +1,6 @@
+PREFIX a: <https://example.org/audio#>
+SELECT ?component WHERE {
+  a:ST70 a:hasComponent ?component .
+  ?component a ?type .
+  VALUES ?type { a:VacuumTube a:Transistor a:OperationalAmplifier }
+} ORDER BY ?component

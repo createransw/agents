@@ -1,0 +1,2 @@
+PREFIX a: <https://example.org/audio#>
+ASK { a:ST70 a:hasComponent a:EL34 }

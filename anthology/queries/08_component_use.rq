@@ -1,0 +1,6 @@
+PREFIX a: <https://example.org/audio#>
+# По количеству различных моделей с этим компонентом.
+SELECT ?maker (COUNT(DISTINCT ?amp) AS ?models) WHERE {
+  ?maker a:produces ?amp .
+  ?amp a:hasComponent a:Part1Т806А .
+} GROUP BY ?maker ORDER BY DESC(?models) ?maker LIMIT 1

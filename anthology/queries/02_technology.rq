@@ -1,0 +1,5 @@
+PREFIX a: <https://example.org/audio#>
+SELECT ?amp ?technology WHERE {
+  VALUES ?technology { a:TubeAmplifier a:TransistorAmplifier a:HybridAmplifier }
+  ?amp a ?technology .
+} ORDER BY ?amp

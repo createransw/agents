@@ -1,0 +1,4 @@
+PREFIX a: <https://example.org/audio#>
+SELECT ?amp WHERE {
+  ?amp a:hasAmplificationClass a:AB ; a:producedIn2026 true .
+} ORDER BY ?amp

@@ -1,0 +1,3 @@
+PREFIX a: <https://example.org/audio#>
+# true — совместимость по интерфейсу выведена; false — не подтверждена.
+ASK { a:MC30 a:compatibleWith a:MR73 }
