@@ -1,0 +1,9 @@
+rdflib
+owlready2==0.51
+openai
+httpx
+nltk
+notebook
+ipykernel
+numpy
+networkx
