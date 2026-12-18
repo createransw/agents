@@ -3,21 +3,24 @@ import io
 import json
 import re
 import threading
+from decimal import Decimal
 from itertools import islice
 from pathlib import Path
 
 from owlready2 import World, sync_reasoner
-from rdflib import Graph, Namespace, OWL, RDF, RDFS, URIRef
+from rdflib import Graph, Literal, Namespace, OWL, RDF, RDFS, URIRef
 from rdflib.plugins.sparql import prepareQuery
 
 from search_bm25 import Index, Pipeline
+from verify import check
 
 SERVER_NAME = "audio-kg"
 SERVER_VERSION = "1.0"
 INSTRUCTIONS = ("Ищи устройства через search, уточняй связи через sparql_query. "
                 "Ссылайся на записи в виде [ST70]. Перед ответом вызови verify_answer с тем же trace.")
 LIMIT_MAX = 100
-BASE = "https://example.org/audio"
+UPDATE_WORDS = re.compile(r"(?i)\b(INSERT|DELETE|LOAD|CLEAR|DROP|CREATE|ADD|MOVE|COPY|WITH)\b")
+BASE = "http://audio"
 A = Namespace(BASE + "#")
 FOLDER = Path(__file__).resolve().parents[1] / "anthology"
 
@@ -64,6 +67,33 @@ def record(node):
 
 RECORDS = {short(x): record(x) for x in sorted(GRAPH.subjects(RDF.type, OWL.NamedIndividual))
            if x.startswith(A)}
+
+
+def full_record(record_id):
+    """Карточка ресурса: свойства экземпляра и связи в обоих направлениях."""
+    row = RECORDS[record_id].copy()
+    node = A[record_id]
+    data, outgoing, incoming = {}, {}, {}
+    for prop in sorted(set(GRAPH.predicates(node)) - {RDF.type, RDFS.label}):
+        label = GRAPH.value(prop, RDFS.label)
+        key = str(label) if label else short(prop)
+        if prop == RDFS.comment:
+            key = "Комментарий"
+        elif label:
+            key = f"{key} ({short(prop)})"
+        values = []
+        for obj in sorted(GRAPH.objects(node, prop)):
+            if isinstance(obj, Literal):
+                value = obj.toPython()
+                values.append(float(value) if isinstance(value, Decimal) else value)
+            elif isinstance(obj, URIRef):
+                outgoing.setdefault(key, []).append(short(obj))
+        if values:
+            data[key] = values[0] if len(values) == 1 else values
+    for subject, prop in sorted(GRAPH.subject_predicates(node)):
+        if isinstance(subject, URIRef) and short(subject) in RECORDS:
+            incoming.setdefault(short(prop), []).append(short(subject))
+    return {**row, "характеристики": data, "связи": outgoing, "обратные связи": incoming}
 
 
 def document(row):
@@ -143,13 +173,13 @@ def _trace(trace):
             return trace
         _counter[0] += 1                           # номер в пределах процесса: повторный прогон даёт те же trace
         t = f"t-{_counter[0]:04d}"
-        _traces[t] = set()
+        _traces[t] = []
         return t
 
 
-def _remember(trace, ids):
+def _log(trace, name, args, result):
     with _lock:
-        _traces[trace].update(ids)
+        _traces[trace].append((name, json.dumps(args, ensure_ascii=False), json.dumps(result, ensure_ascii=False)))
 
 
 def reset_traces():
@@ -192,29 +222,39 @@ def validate(name, args):
 def search(query, k=5, trace=None):
     tr = _trace(trace)
     rows = [RECORDS[key] for key, _ in INDEX.bm25f(query, k=k)]
-    _remember(tr, [row["id"] for row in rows])
+    _log(tr, "search", {"query": query, "k": k}, {"результаты": rows})
     return {"trace": tr, "результаты": rows}
 
 
-def _external(node):
+def _check_local(node):
     """Проверяем дерево запроса, включая SERVICE внутри подзапросов."""
     if isinstance(node, dict):
-        if getattr(node, "name", "") in {"ServiceGraphPattern", "DatasetClause"}:
-            return True
-        return any(_external(v) for v in node.values())
-    return isinstance(node, (tuple, list)) and any(_external(v) for v in node)
+        if getattr(node, "name", "") == "ServiceGraphPattern":
+            raise ToolError("SERVICE запрещён: сервер не обращается к чужим точкам доступа")
+        if getattr(node, "name", "") == "DatasetClause":
+            raise ToolError("FROM запрещён: сервер работает только с локальным графом")
+        for value in node.values():
+            _check_local(value)
+    elif isinstance(node, (tuple, list)):
+        for value in node:
+            _check_local(value)
 
 
 def sparql_query(query, limit=20, trace=None):
     try:
         prepared = prepareQuery(query, initNs={"a": A})
     except Exception as exc:
-        raise ToolError(f"Ожидается SELECT или ASK с префиксом a: {str(exc)[:160]}") from exc
-    if prepared.algebra.name not in {"SelectQuery", "AskQuery"} or _external(prepared.algebra):
-        raise ToolError("Разрешены только локальные SELECT и ASK без SERVICE и FROM.")
+        body = re.sub(r'<[^>]*>|"[^"]*"|#[^\n]*', " ", query)
+        if UPDATE_WORDS.search(body):
+            raise ToolError("запрос изменяет граф: разрешены только SELECT и ASK") from exc
+        raise ToolError(f"{type(exc).__name__}: {str(exc)[:200]}. Схема графа — ресурс audio://graph/schema") from exc
+    _check_local(prepared.algebra)
+    if prepared.algebra.name not in {"SelectQuery", "AskQuery"}:
+        raise ToolError("разрешены только запросы SELECT и ASK. Схема графа — ресурс audio://graph/schema")
     tr = _trace(trace)
     result = GRAPH.query(prepared)
     if result.type == "ASK":
+        _log(tr, "sparql_query", {"query": query, "limit": limit}, {"ответ": result.askAnswer})
         return {"trace": tr, "ответ": result.askAnswer}
     rows, ids = [], set()
     for row in islice(result, limit):
@@ -222,28 +262,42 @@ def sparql_query(query, limit=20, trace=None):
         rows.append({k: short(v) for k, v in values.items()})
         ids.update(short(v) for v in values.values()
                    if isinstance(v, URIRef) and v.startswith(A) and short(v) in RECORDS)
-    _remember(tr, ids)
+    # В журнале отличаем IRI записей от строковых литералов с таким же текстом.
+    _log(tr, "sparql_query", {"query": query, "limit": limit},
+         {"строк": len(rows), "строки": rows, "ids": sorted(ids)})
     return {"trace": tr, "строк": len(rows), "строки": rows}
 
 
-def verify_answer(answer, trace):
+class AudioDomain:
+    """Адаптер каталога для verify.check из лекции 9."""
+
+    @staticmethod
+    def ids_in(text):
+        if text.startswith(('{"результаты":', '{"строк":', '{"ответ":')) and text.endswith("}"):
+            result = json.loads(text)
+            return result.get("ids", []) + [row["id"] for row in result.get("результаты", [])]
+        # В ссылках сохраняем и неизвестные id, чтобы check мог их отклонить.
+        return re.findall(r"[\w.-]+", text)
+
+    @staticmethod
+    def source_text(record_id):
+        row = RECORDS.get(record_id)
+        return " ".join(document(row).values()) if row else ""
+
+
+dom = AudioDomain()
+
+
+def t_verify_answer(answer, trace):
     tr = _trace(trace)
-    refs = sorted(set(re.findall(r"\[([^\[\]]+)\]", answer)))
     with _lock:
-        missing = sorted(set(refs) - _traces[tr])
-    notes = []
-    if answer.strip().rstrip(".").casefold() == "в данных ответа нет":
-        status = "отказ"
-    else:
-        if not refs:
-            notes.append("Укажи идентификатор записи в квадратных скобках, например [ST70].")
-        if missing:
-            notes.append("Нет в результатах этого trace: " + ", ".join(missing))
-        status = "отклонён" if notes else "принят"
-    return {"trace": tr, "итог": status, "ссылки": refs, "замечания": notes}
+        results = list(_traces[tr])
+    v = check(answer, results, dom)
+    return {"trace": tr, "итог": v["итог"], "ссылки": v.get("ссылки", []), "замечания": v.get("замечания", [])}
 
 
-IMPL = {"search": search, "sparql_query": sparql_query, "verify_answer": verify_answer}
+verify_answer = t_verify_answer
+IMPL = {"search": search, "sparql_query": sparql_query, "verify_answer": t_verify_answer}
 
 
 def call_tool(name, args):
@@ -283,8 +337,9 @@ def read_resource(uri):
         return {"uri": uri, "mimeType": "text/plain",
                 "text": f"PREFIX a: <{A}>\nТроек: {len(GRAPH)}\n{VOCAB}"}
     if uri.startswith("audio://record/"):
-        row = RECORDS[uri.removeprefix("audio://record/")]
-        return {"uri": uri, "mimeType": "application/json", "text": json.dumps(row, ensure_ascii=False)}
+        row = full_record(uri.removeprefix("audio://record/"))
+        return {"uri": uri, "mimeType": "application/json",
+                "text": json.dumps(row, ensure_ascii=False, indent=2, default=str)}
     raise KeyError(uri)
 
 

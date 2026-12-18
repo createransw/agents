@@ -1,4 +1,4 @@
-PREFIX a: <https://example.org/audio#>
+PREFIX a: <http://audio#>
 SELECT ?component WHERE {
   a:ST70 a:hasComponent ?component .
   ?component a ?type .

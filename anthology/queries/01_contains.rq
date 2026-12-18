@@ -1,2 +1,2 @@
-PREFIX a: <https://example.org/audio#>
+PREFIX a: <http://audio#>
 ASK { a:ST70 a:hasComponent a:EL34 }

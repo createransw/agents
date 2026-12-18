@@ -1,4 +1,4 @@
-PREFIX a: <https://example.org/audio#>
+PREFIX a: <http://audio#>
 # По количеству различных моделей с этим компонентом.
 SELECT ?maker (COUNT(DISTINCT ?amp) AS ?models) WHERE {
   ?maker a:produces ?amp .

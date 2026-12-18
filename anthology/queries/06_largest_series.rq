@@ -1,4 +1,4 @@
-PREFIX a: <https://example.org/audio#>
+PREFIX a: <http://audio#>
 SELECT ?amp ?units WHERE {
   ?amp a:hasComponent a:ECC83 ; a:productionQuantity ?units .
 } ORDER BY DESC(?units) LIMIT 1
