@@ -3,3 +3,4 @@
 /anthology/inferred.owl
 .venv
 __pycache__
+.env
