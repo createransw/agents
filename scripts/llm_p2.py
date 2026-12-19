@@ -156,7 +156,7 @@ def make_llm(client, model):
                   temperature=_num("LLM_TEMPERATURE", 0), max_tokens=int(_num("LLM_MAX_TOKENS", 1500)))
         if tools:
             kw.update(tools=tools, tool_choice="auto")
-        r = client.chat.completions.create(**kw)
+        r = client.chat.completions.create(**kw, reasoning_effort="none")
         msg = r.choices[0].message
         out = {"role": "assistant", "content": msg.content or ""}
         if msg.tool_calls:
