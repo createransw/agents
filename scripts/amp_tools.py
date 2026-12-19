@@ -1,4 +1,4 @@
-"""Три инструмента каталога усилителей. Основа: lecture_11/scripts/kg_tools.py."""
+"""Четыре инструмента каталога усилителей. Основа: lecture_11/scripts/kg_tools.py."""
 import io
 import json
 import re
@@ -16,7 +16,7 @@ from verify import check
 
 SERVER_NAME = "audio-kg"
 SERVER_VERSION = "1.0"
-INSTRUCTIONS = ("Ищи устройства через search, уточняй связи через sparql_query. "
+INSTRUCTIONS = ("Ищи устройства через search, читай карточку через get_record, уточняй связи через sparql_query. "
                 "Ссылайся на записи в виде [ST70]. Перед ответом вызови verify_answer с тем же trace.")
 LIMIT_MAX = 100
 UPDATE_WORDS = re.compile(r"(?i)\b(INSERT|DELETE|LOAD|CLEAR|DROP|CREATE|ADD|MOVE|COPY|WITH)\b")
@@ -69,15 +69,15 @@ RECORDS = {short(x): record(x) for x in sorted(GRAPH.subjects(RDF.type, OWL.Name
            if x.startswith(A)}
 
 
-def full_record(record_id):
+def full_record(record_id, *, use_labels=True):
     """Карточка ресурса: свойства экземпляра и связи в обоих направлениях."""
     row = RECORDS[record_id].copy()
     node = A[record_id]
     data, outgoing, incoming = {}, {}, {}
     for prop in sorted(set(GRAPH.predicates(node)) - {RDF.type, RDFS.label}):
-        label = GRAPH.value(prop, RDFS.label)
+        label = GRAPH.value(prop, RDFS.label) if use_labels else None
         key = str(label) if label else short(prop)
-        if prop == RDFS.comment:
+        if use_labels and prop == RDFS.comment:
             key = "Комментарий"
         elif label:
             key = f"{key} ({short(prop)})"
@@ -132,6 +132,19 @@ TOOLS = [
          "trace": {"type": "string"}, "результаты": {"type": "array", "items": {"type": "object"}}},
          "required": ["trace", "результаты"]},
      "annotations": READ_ONLY},
+    {"name": "get_record",
+     "title": "Карточка устройства или отдельное поле",
+     "description": ("Для характеристик одного объекта укажи record_id. Без field вернётся вся карточка. "
+                     "Тираж — productionQuantity, мощность — outputPower, компоненты — hasComponent, "
+                     "совместимость — compatibleWith, выпуск в 2026 году — producedIn2026."),
+     "inputSchema": {"type": "object", "properties": {
+         "record_id": {"type": "string", "description": "id записи, например ST70"},
+         "field": {"type": "string", "description": "необязательное имя свойства, например outputPower"},
+         "trace": TRACE_PROP}, "required": ["record_id"], "additionalProperties": False},
+     "outputSchema": {"type": "object", "properties": {
+         "trace": {"type": "string"}, "id": {"type": "string"}, "название": {"type": "string"}},
+         "required": ["trace", "id", "название"]},
+     "annotations": READ_ONLY},
     {"name": "sparql_query",
      "title": "Запрос SPARQL к графу",
      "description": ("Только SELECT и ASK. Префикс a: задан. Например: SELECT ?amp WHERE "
@@ -148,7 +161,7 @@ TOOLS = [
      "annotations": READ_ONLY},
     {"name": "verify_answer",
      "title": "Проверка ответа",
-     "description": ("Проверяет ссылки [id] по результатам поиска и SELECT с тем же trace. "
+     "description": ("Проверяет ссылки [id] по результатам поиска, get_record и SELECT с тем же trace. "
                      "Если ответа нет, напиши «В данных ответа нет»."),
      "inputSchema": {"type": "object", "properties": {
          "answer": {"type": "string", "description": "полный текст ответа"},
@@ -226,6 +239,24 @@ def search(query, k=5, trace=None):
     return {"trace": tr, "результаты": rows}
 
 
+def t_get_record(record_id, field=None, trace=None):
+    tr = _trace(trace)
+    record_id = record_id.strip().removeprefix("a:")
+    if record_id not in RECORDS:
+        raise ToolError(f"Запись {record_id} не найдена. Уточни id через search.")
+    row = full_record(record_id, use_labels=field is None)
+    if field is not None:
+        field = field.strip().removeprefix("a:")
+        fields = dict(row)
+        for section in ("характеристики", "связи", "обратные связи"):
+            fields.update(row[section])
+        if field not in fields:
+            raise ToolError(f"У {record_id} нет поля {field}. Доступны: {', '.join(fields)}")
+        row = {"id": record_id, "название": row["название"], field: fields[field]}
+    _log(tr, "get_record", {"record_id": record_id, "field": field}, {"результаты": [row]})
+    return {"trace": tr, **row}
+
+
 def _check_local(node):
     """Проверяем дерево запроса, включая SERVICE внутри подзапросов."""
     if isinstance(node, dict):
@@ -297,7 +328,7 @@ def t_verify_answer(answer, trace):
 
 
 verify_answer = t_verify_answer
-IMPL = {"search": search, "sparql_query": sparql_query, "verify_answer": t_verify_answer}
+IMPL = {"search": search, "get_record": t_get_record, "sparql_query": sparql_query, "verify_answer": t_verify_answer}
 
 
 def call_tool(name, args):
